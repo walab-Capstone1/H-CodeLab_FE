@@ -48,19 +48,19 @@ export const useAuth = () => {
       try {
         const restoredTokens = await tokenManager.restoreAuth();
         if (restoredTokens) {
+          let userInfo = null;
+          try {
+            userInfo = await APIService.getUserInfo();
+          } catch {
+            // 사용자 정보 조회 실패해도 인증 상태는 유지
+          }
           setAuth(prev => ({
             ...prev,
             isAuthenticated: true,
             accessToken: restoredTokens.accessToken,
+            user: userInfo ?? prev.user,
             loading: false,
           }));
-
-          try {
-            const userInfo = await APIService.getUserInfo();
-            setAuth(prev => ({ ...prev, user: userInfo }));
-          } catch {
-            // 사용자 정보 조회 실패해도 인증 상태는 유지
-          }
         } else {
           setAuth(prev => ({ ...prev, isAuthenticated: false, loading: false }));
         }
