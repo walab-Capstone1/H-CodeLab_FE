@@ -1,6 +1,7 @@
 import CourseSidebar from "../../../../../components/Course/CourseSidebar";
 import CourseHeader from "../../../../../components/Course/CourseHeader";
 import LoadingSpinner from "../../../../../components/UI/LoadingSpinner";
+import RichTextViewer from "../../../../../components/Editor/RichTextViewer";
 import type { CourseNoticeDetailPageHookReturn } from "../hooks/useCourseNoticeDetailPage";
 import * as S from "../styles";
 
@@ -87,7 +88,10 @@ export default function CourseNoticeDetailPageView(
 
 						<S.NoticeDetailContent>
 							<S.NoticeContentText>
-								{notice.content || "공지사항 내용이 없습니다."}
+								<RichTextViewer
+									content={notice.content}
+									emptyText="공지사항 내용이 없습니다."
+								/>
 							</S.NoticeContentText>
 						</S.NoticeDetailContent>
 

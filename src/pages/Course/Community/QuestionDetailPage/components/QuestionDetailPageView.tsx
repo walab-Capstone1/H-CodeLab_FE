@@ -1,6 +1,7 @@
 import CourseSidebar from "../../../../../components/Course/CourseSidebar";
 import CourseHeader from "../../../../../components/Course/CourseHeader";
 import TipTapEditor from "../../../../../components/Editor/TipTapEditor";
+import RichTextViewer from "../../../../../components/Editor/RichTextViewer";
 import {
 	formatDate,
 	type QuestionDetailPageHookReturn,
@@ -172,7 +173,7 @@ export default function QuestionDetailPageView(
 						</S.QuestionMeta>
 
 					<S.QuestionContent>
-						<div dangerouslySetInnerHTML={{ __html: question.content }} />
+						<RichTextViewer content={question.content} />
 					</S.QuestionContent>
 
 						<S.QuestionActions>
@@ -223,7 +224,7 @@ export default function QuestionDetailPageView(
 										</S.CommentHeader>
 
 									<S.CommentContent>
-										<div dangerouslySetInnerHTML={{ __html: comment.content }} />
+										<RichTextViewer content={comment.content} />
 									</S.CommentContent>
 
 										<S.CommentActions>
