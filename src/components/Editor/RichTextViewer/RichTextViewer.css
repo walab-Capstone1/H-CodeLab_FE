@@ -1,0 +1,197 @@
+.rich-text-viewer {
+	font-size: 15px;
+	line-height: 1.75;
+	color: #262b33;
+	word-break: break-word;
+	overflow-wrap: anywhere;
+}
+
+.rich-text-viewer--empty {
+	color: #8b95a1;
+}
+
+.rich-text-viewer p {
+	margin: 0 0 10px 0;
+}
+
+.rich-text-viewer p:last-child {
+	margin-bottom: 0;
+}
+
+.rich-text-viewer h1 {
+	font-size: 24px;
+	font-weight: 700;
+	color: #111827;
+	margin: 20px 0 10px 0;
+	line-height: 1.35;
+}
+
+.rich-text-viewer h2 {
+	font-size: 20px;
+	font-weight: 700;
+	color: #111827;
+	margin: 18px 0 8px 0;
+	line-height: 1.35;
+}
+
+.rich-text-viewer h3 {
+	font-size: 17px;
+	font-weight: 600;
+	color: #1f2937;
+	margin: 14px 0 6px 0;
+	line-height: 1.4;
+}
+
+.rich-text-viewer a {
+	color: #4f46e5;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+	word-break: break-all;
+	transition: color 0.15s ease;
+}
+
+.rich-text-viewer a:hover {
+	color: #3730a3;
+}
+
+.rich-text-viewer ul,
+.rich-text-viewer ol {
+	margin: 10px 0;
+	padding-left: 24px;
+}
+
+.rich-text-viewer li {
+	margin: 4px 0;
+}
+
+.rich-text-viewer li > p {
+	margin: 0;
+}
+
+.rich-text-viewer blockquote {
+	border-left: 4px solid #667eea;
+	background: #f8f9ff;
+	padding: 10px 16px;
+	margin: 12px 0;
+	color: #4b5563;
+	border-radius: 0 6px 6px 0;
+}
+
+.rich-text-viewer hr {
+	border: none;
+	border-top: 1px solid #e5e7eb;
+	margin: 18px 0;
+}
+
+.rich-text-viewer img {
+	max-width: 100%;
+	height: auto;
+	border-radius: 8px;
+	margin: 12px 0;
+	display: block;
+	border: 1px solid #e5e7eb;
+}
+
+/* Inline code */
+.rich-text-viewer code:not(pre code) {
+	background: #f1f3f5;
+	color: #d6336c;
+	padding: 2px 6px;
+	border-radius: 4px;
+	font-family: "JetBrains Mono", "Fira Code", "Consolas", "Monaco", "Courier New", monospace;
+	font-size: 0.9em;
+}
+
+/* Code block wrapper (enhanced by RichTextViewer) */
+.rich-text-viewer .rtv-code-wrapper {
+	margin: 14px 0;
+	border-radius: 8px;
+	overflow: hidden;
+	background: #1e1e1e;
+	border: 1px solid #2f333d;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.rich-text-viewer .rtv-code-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 7px 14px;
+	background: #282c34;
+	border-bottom: 1px solid #353b45;
+}
+
+.rich-text-viewer .rtv-code-lang {
+	font-family: "JetBrains Mono", "Consolas", monospace;
+	font-size: 11px;
+	font-weight: 600;
+	color: #abb2bf;
+	text-transform: uppercase;
+	letter-spacing: 0.6px;
+}
+
+.rich-text-viewer .rtv-code-copy-btn {
+	padding: 3px 10px;
+	border: 1px solid #4b5263;
+	border-radius: 4px;
+	background: #323842;
+	color: #d4d4d4;
+	font-size: 12px;
+	font-weight: 500;
+	cursor: pointer;
+	transition: all 0.15s ease;
+}
+
+.rich-text-viewer .rtv-code-copy-btn:hover {
+	background: #3e4552;
+	color: #ffffff;
+	border-color: #667eea;
+}
+
+.rich-text-viewer .rtv-code-copy-btn.copied {
+	background: #2e7d32;
+	border-color: #2e7d32;
+	color: #ffffff;
+}
+
+.rich-text-viewer pre {
+	margin: 0 !important;
+	padding: 14px 16px !important;
+	background: #1e1e1e !important;
+	color: #dcdcdc !important;
+	overflow-x: auto;
+	font-family: "JetBrains Mono", "Fira Code", "Consolas", "Monaco", "Courier New", monospace;
+	font-size: 13.5px;
+	line-height: 1.6;
+	white-space: pre !important;
+	border-radius: 0 !important;
+}
+
+.rich-text-viewer pre code,
+.rich-text-viewer pre code.hljs {
+	background: transparent !important;
+	color: #dcdcdc;
+	padding: 0 !important;
+	border-radius: 0 !important;
+	font-family: inherit;
+	font-size: inherit;
+	display: block;
+	overflow-x: visible;
+}
+
+.rich-text-viewer pre::-webkit-scrollbar {
+	height: 8px;
+}
+
+.rich-text-viewer pre::-webkit-scrollbar-track {
+	background: #252526;
+}
+
+.rich-text-viewer pre::-webkit-scrollbar-thumb {
+	background: #4e4e50;
+	border-radius: 4px;
+}
+
+.rich-text-viewer pre::-webkit-scrollbar-thumb:hover {
+	background: #666;
+}

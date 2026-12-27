@@ -1240,7 +1240,6 @@ export const NoticeViewContent = styled.div`
   font-size: 1rem;
   line-height: 1.8;
   color: #374151;
-  white-space: pre-wrap;
   word-wrap: break-word;
   padding: 1.5rem;
   background: #f9fafb;

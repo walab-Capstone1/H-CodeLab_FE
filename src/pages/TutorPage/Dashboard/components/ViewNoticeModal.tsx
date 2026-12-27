@@ -1,4 +1,5 @@
 import type React from "react";
+import RichTextViewer from "../../../../components/Editor/RichTextViewer";
 import * as S from "../styles";
 
 interface ViewNoticeModalProps {
@@ -31,7 +32,12 @@ const ViewNoticeModal: React.FC<ViewNoticeModalProps> = ({
 					<S.NoticeView>
 						<S.NoticeViewTitle>{title}</S.NoticeViewTitle>
 						<S.NoticeViewMeta>작성일: {createdAt}</S.NoticeViewMeta>
-						<S.NoticeViewContent>{content}</S.NoticeViewContent>
+						<S.NoticeViewContent>
+							<RichTextViewer
+								content={content}
+								emptyText="공지사항 내용이 없습니다."
+							/>
+						</S.NoticeViewContent>
 						<S.NoticeViewActions>
 							<S.BtnEdit onClick={onEdit}>수정하기</S.BtnEdit>
 							<S.BtnCancel onClick={onClose}>닫기</S.BtnCancel>

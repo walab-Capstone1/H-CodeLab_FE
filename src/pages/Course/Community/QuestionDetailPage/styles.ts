@@ -233,36 +233,6 @@ export const QuestionContent = styled.div`
   font-size: 15px;
   color: #333;
   word-wrap: break-word;
-
-  pre {
-    white-space: pre-wrap;
-    word-wrap: break-word;
-    font-family: "Courier New", monospace;
-    background: #f8f9fa;
-    padding: 12px;
-    border-radius: 6px;
-    margin: 8px 0;
-    font-size: 14px;
-    color: #333;
-    overflow-x: auto;
-  }
-
-  code {
-    font-family: "Courier New", monospace;
-    background: #f8f9fa;
-    padding: 2px 6px;
-    border-radius: 3px;
-    font-size: 14px;
-  }
-
-  p {
-    margin: 12px 0;
-  }
-
-  ul, ol {
-    margin: 12px 0;
-    padding-left: 24px;
-  }
 `;
 
 export const QuestionActions = styled.div`
@@ -350,9 +320,8 @@ export const CommentForm = styled.form`
 
 export const EditorWrapper = styled.div`
   margin-bottom: 14px;
-  border: 1px solid #e2e8f0;
   border-radius: 10px;
-  overflow: hidden;
+  overflow: visible;
   background: #fff;
 
   .tiptap-editor {
@@ -531,31 +500,6 @@ export const CommentContent = styled.div`
   color: #333;
   line-height: 1.6;
   word-wrap: break-word;
-
-  pre {
-    white-space: pre-wrap;
-    word-wrap: break-word;
-    font-family: "Courier New", monospace;
-    background: #f8f9fa;
-    padding: 12px;
-    border-radius: 6px;
-    margin: 8px 0;
-    font-size: 13px;
-    color: #333;
-    overflow-x: auto;
-  }
-
-  code {
-    font-family: "Courier New", monospace;
-    background: #f8f9fa;
-    padding: 2px 6px;
-    border-radius: 3px;
-    font-size: 13px;
-  }
-
-  p {
-    margin: 8px 0;
-  }
 `;
 
 export const CommentActions = styled.div`
