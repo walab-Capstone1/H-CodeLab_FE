@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import APIService from "../../../../../services/APIService";
+import { stripHtmlToText } from "../../../../../utils/htmlUtils";
 import type { Notice, Section } from "../types";
 import { getUniqueSections } from "../utils/sectionUtils";
 
@@ -141,10 +142,12 @@ export function useNoticeManagement() {
 	}, [currentSection?.enrollmentCode]);
 
 	const filteredNotices = notices.filter((notice) => {
+		const plainContent = stripHtmlToText(notice.content).toLowerCase();
+		const q = searchTerm.toLowerCase();
 		const matchesSearch =
-			notice.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-			notice.content.toLowerCase().includes(searchTerm.toLowerCase()) ||
-			notice.sectionName.toLowerCase().includes(searchTerm.toLowerCase());
+			notice.title.toLowerCase().includes(q) ||
+			plainContent.includes(q) ||
+			notice.sectionName.toLowerCase().includes(q);
 		const matchesSection =
 			filterSection === "ALL" || notice.sectionId.toString() === filterSection;
 		return matchesSearch && matchesSection;

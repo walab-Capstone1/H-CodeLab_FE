@@ -1,6 +1,7 @@
 import type { FC } from "react";
 import * as S from "../styles";
 import { getSectionNameWithoutSection } from "../utils/sectionUtils";
+import { stripHtmlToText } from "../../../../../utils/htmlUtils";
 import type { Notice } from "../types";
 import ActiveToggle from "../../../../../components/UI/ActiveToggle";
 
@@ -63,7 +64,9 @@ const NoticeTable: FC<NoticeTableProps> = ({
 										{notice.isNew && <S.NewBadge>NEW</S.NewBadge>}
 									</S.NoticeTitle>
 									{notice.content && (
-										<S.NoticeDescription>{notice.content}</S.NoticeDescription>
+										<S.NoticeDescription>
+											{stripHtmlToText(notice.content)}
+										</S.NoticeDescription>
 									)}
 								</div>
 							</S.Td>
